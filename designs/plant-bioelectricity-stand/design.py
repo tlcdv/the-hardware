@@ -283,11 +283,24 @@ def clip_z(height):
     return PLINTH_H + CUP_H + 25.0 + (height - 200.0) * 0.6
 
 
-def build_rod(height):
-    zc = clip_z(height)
+# Etauwe 4 mm 304 stainless rod, 300 mm (owner pick 2026-12-02). The Mimosa version uses it as it
+# is; the flytrap version cuts it to 230 mm so less rod stands above the lid.
+ROD_LEN = {200.0: 230.0, 300.0: 300.0}
+GRIP = 5.0                       # rod kept above the bushing top at the lowest clip position
+
+
+def bushing_top(height):
     _, tz1 = tube_z(height)
-    top = tz1 - GROOVE_D + LID_T + BUSH_H + 25.0
-    return _cyl(ROD_D, zc + 2.0, top)
+    return tz1 - GROOVE_D + LID_T + BUSH_H
+
+
+def cup_rim():
+    return PLINTH_H - SEAT_DEPTH + CUP_FOOT_T + CUP_H
+
+
+def build_rod(height):
+    z0 = clip_z(height) + 2.0
+    return _cyl(ROD_D, z0, z0 + ROD_LEN[height])
 
 
 def build_rod_clip(z0=0.0):
@@ -365,6 +378,13 @@ def fit_checks(shapes, overlap, report):
     for name in CUPS:
         v = overlap(shapes["plinth-store"], shapes[name])
         report(f"plinth/{name}", v <= limit, f"{v:.3f} mm3")
+    for height, length in ROD_LEN.items():
+        lowest = bushing_top(height) + GRIP - length - 2.0     # lowest clip bottom
+        report(f"rod {length:.0f} mm, clip reaches the cup rim (h{height:.0f})",
+               lowest <= cup_rim(), f"clip down to z {lowest:.0f}, rim z {cup_rim():.0f}")
+        top = clip_z(height) + 2.0 + length
+        report(f"rod {length:.0f} mm, out of the bushing in the view (h{height:.0f})",
+               top >= bushing_top(height) + GRIP, f"{top - bushing_top(height):.0f} mm above")
     reach = THUMB_SCREW_L - (BUSH_D / 2 - ROD_D / 2)
     report("M3 x 10 thumb screw reaches the rod", 0.2 <= reach <= 1.5,
            f"{reach:.1f} mm past the rod surface")
