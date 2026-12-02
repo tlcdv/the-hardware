@@ -65,7 +65,7 @@ plinth with about 15 % infill.
 | Clear tube, acrylic or PETG, sold as "6 inch (150 mm)", 150 to 152.4 mm outside, 2.5 to 3 mm wall | Cut it to 200 mm or 300 mm with a fine saw, or have a plastics shop cut it. Three crush ribs in each groove centre the tube |
 | Copper mesh, about 470 x 200 mm or 470 x 300 mm (optional) | Rolled inside the tube. One alligator lead to the board ground |
 | Round rod, 4 mm, about 230 mm or 330 mm long | Brass or stainless steel |
-| M3 heat-set insert (5 mm outside, 4 mm long) and one M3 x 8 mm knurled thumb screw | Rod lock in the lid. The screw must be 8 mm, because the bushing is 6.8 mm from its face to the rod |
+| M3 heat-set insert (5 mm outside, 4 mm long) and one M3 x 10 mm knurled thumb screw | Rod lock in the lid. The bushing is 9.4 mm from its face to the rod, so a 10 mm screw clamps the rod just before its head seats |
 | A Venus flytrap, a Mimosa or another plant in a pot | The pot base must fit the cup you print |
 
 ## Test state
@@ -75,6 +75,7 @@ plinth with about 15 % infill.
 | Parts overlap in CAD (all assembled parts, both tube heights, the estimated board) | Passed, 0.000 mm3 |
 | Every pot cup in the plinth seat | Passed, 0.000 mm3 |
 | Cable channel inside the tube | Passed |
+| M3 x 10 mm thumb screw reaches the rod | Passed, 0.6 mm past the rod surface |
 | Tubes 150 mm with a 2.5 or 3 mm wall in the grooves | Passed, 0.000 mm3. 0.4 mm play at each crush rib |
 | Tubes 152.4 mm with a 2.5 or 3 mm wall | Each crush rib gives 0.8 mm. Not checked with a real tube |
 | Each part inside a 250 x 250 x 250 mm print volume | Passed. The plinth is 212 mm wide |

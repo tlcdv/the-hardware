@@ -88,9 +88,12 @@ CUPS = {"cup-70": 70.0, "cup-85": 85.0, "cup-100": 100.0}
 # Lid.
 LID_D = 168.0
 LID_T = 10.0
-BUSH_D = 18.0
-BUSH_H = 16.0
 ROD_D = 4.0
+ROD_D_NOM = ROD_D
+THUMB_SCREW_L = 10.0             # MECCANIXITY M3 x 10 mm knurled thumb screw (owner pick 2026-12-02)
+CLAMP = 0.6                      # the screw touches the rod this much before its head seats
+BUSH_D = 2 * (THUMB_SCREW_L - CLAMP + ROD_D_NOM / 2)   # 22.8: face to rod 9.4 mm
+BUSH_H = 16.0
 INSERT_D = 4.0                   # M3 heat-set insert, 5 mm outside x 4 mm long, side of the bushing
 
 # Rod clip.
@@ -362,6 +365,9 @@ def fit_checks(shapes, overlap, report):
     for name in CUPS:
         v = overlap(shapes["plinth-store"], shapes[name])
         report(f"plinth/{name}", v <= limit, f"{v:.3f} mm3")
+    reach = THUMB_SCREW_L - (BUSH_D / 2 - ROD_D / 2)
+    report("M3 x 10 thumb screw reaches the rod", 0.2 <= reach <= 1.5,
+           f"{reach:.1f} mm past the rod surface")
     cx, cy = CHANNEL_XY
     inside = math.hypot(cx, cy) + CHANNEL_D / 2 < GROOVE_IN
     report("cable channel inside the tube", inside, "")
