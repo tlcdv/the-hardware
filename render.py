@@ -110,7 +110,7 @@ def add_part(plotter, surface, colour, line_opacity=0.55):
     plotter.add_mesh(edges, color=LINE, line_width=1.6, opacity=line_opacity)
 
 
-def draw(items, path, position, zoom=1.35):
+def draw(items, path, position, zoom=1.35, fill=0.0):
     plotter = pv.Plotter(off_screen=True, window_size=(1600, 1000),
                          lighting="none")
     plotter.set_background(BACKGROUND)
@@ -120,6 +120,10 @@ def draw(items, path, position, zoom=1.35):
                                light_type="scene light"))
     plotter.add_light(pv.Light(position=(0, 260, -80), intensity=0.25,
                                light_type="scene light"))
+    if fill > 0:
+        # Soft light from the camera side, for designs with large faces
+        # that turn away from the three scene lights (RENDER_FILL).
+        plotter.add_light(pv.Light(intensity=fill, light_type="headlight"))
     for surface, colour, *rest in items:
         add_part(plotter, surface, colour, *rest)
     plotter.camera_position = position
@@ -152,11 +156,12 @@ COLOUR_KEYS = {"coral": CORAL, "cream": CREAM, "board": BOARD, "head": HEAD,
 
 def render_design_views(module, out):
     """Designs with render_views() list their own views."""
-    for file, items, camera, zoom in module.render_views():
+    for file, items, camera, zoom, *view_fill in module.render_views():
+        fill = view_fill[0] if view_fill else getattr(module, "RENDER_FILL", 0.0)
         parts = []
         for part, key, *rest in items:
             parts.append((mesh(part), COLOUR_KEYS[key], *rest))
-        draw(parts, os.path.join(out, file), camera, zoom=zoom)
+        draw(parts, os.path.join(out, file), camera, zoom=zoom, fill=fill)
         print("wrote", file)
 
 
