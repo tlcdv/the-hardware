@@ -10,6 +10,12 @@ It is made for a plant recording board such as the Backyard Brains Plant SpikerB
 
 ![The stand with the 200 mm tube for a Venus flytrap](renders/stand-flytrap-branded.png)
 
+Build guide with the parts list: https://theconsciousness.ai/hardware/designs/plant-bioelectricity-stand/
+
+[![Can a Plant With No Brain Count to 2? Film on YouTube](https://img.youtube.com/vi/nJeuHSMGdzQ/mqdefault.jpg)](https://www.youtube.com/shorts/nJeuHSMGdzQ)
+
+[Watch Can a Plant With No Brain Count to 2? on YouTube](https://www.youtube.com/shorts/nJeuHSMGdzQ) (1:35)
+
 ## Why each part is there
 
 | Part | Job |
@@ -24,8 +30,8 @@ It is made for a plant recording board such as the Backyard Brains Plant SpikerB
 
 | Use | Tube | Pot cup |
 |---|---|---|
-| Venus flytrap | 150 mm x 200 mm | 70 or 85 |
-| Mimosa pudica | 150 mm x 300 mm | 85 or 100 |
+| Venus flytrap | 150 mm wide, 200 mm high | 70 or 85 |
+| Mimosa pudica | 150 mm wide, 300 mm high | 85 or 100 |
 | Basil, tomato and other large plants | none (open mode: plinth, drawer and cup only) | 100 |
 
 ## Images
@@ -62,10 +68,10 @@ plinth with about 15 % infill.
 | Part | Note |
 |---|---|
 | Plant recording board, for example the Backyard Brains Plant SpikerBox | Its box has the gel, the recording and grounding cables and a 9 V battery (vendor page, 2026-12-02) |
-| Clear acrylic tube, 150 mm outside, 3 mm wall, cut to 200 mm or 300 mm | Many plastics shops cut tubes to length |
+| Clear tube, acrylic or PETG, sold as "6 inch (150 mm)", 150 to 152.4 mm outside, 2.5 to 3 mm wall | Cut it to 200 mm or 300 mm with a fine saw, or have a plastics shop cut it. Three crush ribs in each groove centre the tube |
 | Copper mesh, about 470 x 200 mm or 470 x 300 mm (optional) | Rolled inside the tube. One alligator lead to the board ground |
-| Round rod, 4 mm, about 230 mm or 330 mm long | Brass or stainless steel |
-| M3 heat-set insert (about 5.7 mm long) and one M3 thumb screw | Rod lock in the lid |
+| Round rod, 4 mm, 300 mm long, stainless steel | Use it as it is for the Mimosa version, cut it to about 230 mm for the flytrap version. The clip reaches down to the pot cup rim in both |
+| M3 heat-set insert (5 mm outside, 4 mm long) and one M3 x 10 mm knurled thumb screw | Rod lock in the lid. The bushing is 9.4 mm from its face to the rod, so a 10 mm screw clamps the rod just before its head seats |
 | A Venus flytrap, a Mimosa or another plant in a pot | The pot base must fit the cup you print |
 
 ## Test state
@@ -75,6 +81,10 @@ plinth with about 15 % infill.
 | Parts overlap in CAD (all assembled parts, both tube heights, the estimated board) | Passed, 0.000 mm3 |
 | Every pot cup in the plinth seat | Passed, 0.000 mm3 |
 | Cable channel inside the tube | Passed |
+| M3 x 10 mm thumb screw reaches the rod | Passed, 0.6 mm past the rod surface |
+| 300 mm rod (Mimosa) and 230 mm rod (flytrap), clip down to the pot cup rim | Passed |
+| Tubes 150 mm with a 2.5 or 3 mm wall in the grooves | Passed, 0.000 mm3. 0.4 mm play at each crush rib |
+| Tubes 152.4 mm with a 2.5 or 3 mm wall | Each crush rib gives 0.8 mm. Not checked with a real tube |
 | Each part inside a 250 x 250 x 250 mm print volume | Passed. The plinth is 212 mm wide |
 | Board size | **Estimate**, 80 x 120 x 34 mm. Not published. Measure a real unit before printing the drawer |
 | Recording wire diameter | **Estimate.** The clip has a 1.6 mm side-entry slot |

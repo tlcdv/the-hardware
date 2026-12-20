@@ -7,9 +7,9 @@ read it, change a parameter and build it again.
 License: [CERN-OHL-S v2](LICENSE). Attribution is required. If you share a changed design or
 sell a product made from it, you must publish your changed source under the same license.
 
-| [EEG headset frame](designs/eeg-headset-frame/) | [EEG band](designs/eeg-band/) | [Tang Nano 9K case](designs/tang-nano-9k-case/) | [Optical Kuramoto bench](designs/optical-kuramoto-bench/) |
-|---|---|---|---|
-| ![EEG headset frame on a glass head model, render](designs/eeg-headset-frame/renders/hero-front.png) | ![EEG band on a glass head model, render](designs/eeg-band/renders/hero-side.png) | ![Tang Nano 9K case, exploded CAD render](designs/tang-nano-9k-case/renders/exploded-branded.png) | ![Optical Kuramoto bench, exploded CAD render](designs/optical-kuramoto-bench/renders/bench-exploded-branded.png) |
+| [EEG headset frame](designs/eeg-headset-frame/) | [EEG band](designs/eeg-band/) | [Tang Nano 9K case](designs/tang-nano-9k-case/) | [Optical Kuramoto bench](designs/optical-kuramoto-bench/) | [Plant bioelectricity stand](designs/plant-bioelectricity-stand/) |
+|---|---|---|---|---|
+| ![EEG headset frame on a glass head model, render](designs/eeg-headset-frame/renders/hero-front.png) | ![EEG band on a glass head model, render](designs/eeg-band/renders/hero-side.png) | ![Tang Nano 9K case, exploded CAD render](designs/tang-nano-9k-case/renders/exploded-branded.png) | ![Optical Kuramoto bench, exploded CAD render](designs/optical-kuramoto-bench/renders/bench-exploded-branded.png) | ![Plant bioelectricity stand, flytrap render](designs/plant-bioelectricity-stand/renders/stand-flytrap-branded.png) |
 
 ## Films
 
@@ -17,8 +17,8 @@ Every hardware film is linked here and in the README of its design.
 
 | Film | Design |
 |---|---|
+| [![Can a Plant With No Brain Count to 2? Film on YouTube](https://img.youtube.com/vi/nJeuHSMGdzQ/mqdefault.jpg)](https://www.youtube.com/shorts/nJeuHSMGdzQ)<br>[Can a Plant With No Brain Count to 2?](https://www.youtube.com/shorts/nJeuHSMGdzQ) (1:35) | [plant-bioelectricity-stand](designs/plant-bioelectricity-stand/) |
 | [![Can a computer bind rhythms at the speed of light? Film on YouTube](https://img.youtube.com/vi/ESYS1505OEs/mqdefault.jpg)](https://youtu.be/ESYS1505OEs)<br>[Can a computer bind rhythms at the speed of light?](https://youtu.be/ESYS1505OEs) (1:54) | [optical-kuramoto-bench](designs/optical-kuramoto-bench/) |
-| [plant-bioelectricity-stand](designs/plant-bioelectricity-stand/) | Glass case for recording the slow electrical signals of a living plant (Venus flytrap, Mimosa; open mode for basil and tomato) with a plant recording board such as the Backyard Brains Plant SpikerBox. Round plinth with a board drawer, bought 150 mm clear acrylic tube, optional copper mesh shield, sliding wire rod. Recording only | v0.2.0. Checked in CAD only. Board size is an estimate. **Not printed yet.** |
 | [![Print an EEG headband and see your blinks and alpha waves, film on YouTube](https://img.youtube.com/vi/5YII1HK1nv0/mqdefault.jpg)](https://youtu.be/5YII1HK1nv0)<br>[Print an EEG headband and see your blinks and alpha waves](https://youtu.be/5YII1HK1nv0) (1:06) | [eeg-band](designs/eeg-band/), [eeg-viewer](software/eeg-viewer/) |
 | [![Print an EEG headset and watch your brain in the browser, film on YouTube](https://img.youtube.com/vi/r6wWGMYatmw/mqdefault.jpg)](https://youtu.be/r6wWGMYatmw)<br>[Print an EEG headset and watch your brain in the browser](https://youtu.be/r6wWGMYatmw) (1:06) | [eeg-headset-frame](designs/eeg-headset-frame/), [eeg-viewer](software/eeg-viewer/) |
 | [![A box for a computer that runs on noise, film on YouTube](https://img.youtube.com/vi/6x5qe1VAy_4/mqdefault.jpg)](https://youtu.be/6x5qe1VAy_4)<br>[A box for a computer that runs on noise](https://youtu.be/6x5qe1VAy_4) (1:56) | [tang-nano-9k-case](designs/tang-nano-9k-case/) |
@@ -31,6 +31,7 @@ Every hardware film is linked here and in the README of its design.
 | [eeg-headset-frame](designs/eeg-headset-frame/) | 16-channel EEG headset frame, sizes S, M, L, for the OpenBCI Cyton board with the Daisy module and OpenBCI 5 mm dry comb electrodes. Recording only. [Build guide](https://theconsciousness.ai/hardware/designs/eeg-headset-frame/), [live viewer](https://theconsciousness.ai/hardware/eeg-viewer/) | v0.1.0. Checked in CAD only. **Not printed yet.** |
 | [eeg-band](designs/eeg-band/) | 3-channel EEG band, sizes S, M, L, on the 10-20 ring (Fp1, O1, O2), for the Upside Down Labs NPG Lite wireless board in a side pod. Recording only. [Build guide](https://theconsciousness.ai/hardware/designs/eeg-band/), [band demo in the viewer](https://theconsciousness.ai/hardware/eeg-viewer/?demo=band) | v0.2.0. Checked in CAD only. **Not printed yet.** |
 | [optical-kuramoto-bench](designs/optical-kuramoto-bench/) | Desktop optical-electronic loop (`OKB-BENCH`) with a 650 nm laser module, 25.4 mm 50-50 beamsplitter cube, two mirrors in a Michelson layout, Thorlabs DET10A2 detector, fast comparator and Sipeed Tang Nano 9K FPGA, read on a 200 MHz oscilloscope. [Build guide](https://theconsciousness.ai/hardware/designs/optical-kuramoto-bench/), [physics blueprint](https://theconsciousness.ai/photonic-substrate/#benchtop-prototype-bom) | v0.1.0. Checked in CAD only. **Not printed and not tested with optical parts yet.** |
+| [plant-bioelectricity-stand](designs/plant-bioelectricity-stand/) | Glass case for recording the slow electrical signals of a living plant (Venus flytrap, Mimosa; open mode for basil and tomato) with a plant recording board such as the Backyard Brains Plant SpikerBox. Round plinth with a board drawer, bought 150 mm clear acrylic tube, optional copper mesh shield, sliding wire rod. Recording only. [Build guide](https://theconsciousness.ai/hardware/designs/plant-bioelectricity-stand/) | v0.2.0. Checked in CAD only. Board size is an estimate. **Not printed yet.** |
 
 ## Software
 

@@ -9,7 +9,7 @@ Plant SpikerBox.
              top carries the pot cup and a groove for the clear tube.
   drawer     slides into the bay, with a finger pull and the Boltzmann vent
              row (the family mark).
-  tube       BOUGHT clear acrylic tube, 150 mm outside, 3 mm wall, cut to
+  tube       BOUGHT clear tube (acrylic or PETG), 150 to 152.4 mm outside, 2.5 to 3 mm wall, cut to
              200 mm (Venus flytrap) or 300 mm (Mimosa). Not printed.
   mesh       BOUGHT copper mesh, rolled inside the tube and tied to the board
              ground, is the shield against mains hum. Optional.
@@ -45,8 +45,13 @@ SOURCE_URL = "github.com/tlcdv/the-hardware"
 FIT = 0.2
 
 # Bought clear tube (standard size; cut to height by the seller).
-TUBE_OD = 150.0
-TUBE_WALL = 3.0
+# Sellers sell "6 inch (150 mm)" tubes that are 150.0 or 152.4 mm outside, with a 2.5 or 3 mm wall
+# (owner pick 2026-12-02: FWEEK, 150 mm x 2.5 mm, PETG). The grooves take the whole range; three crush
+# ribs on the outer groove wall centre the tube.
+TUBE_OD = 150.0                  # nominal size used in the views
+TUBE_WALL = 2.5
+TUBE_OD_RANGE = (150.0, 152.4)
+TUBE_WALL_RANGE = (2.5, 3.0)
 TUBE_HEIGHTS = {"flytrap": 200.0, "mimosa": 300.0}
 
 # Plinth: a low round body, wider at the top.
@@ -54,8 +59,12 @@ PLINTH_D_TOP = 212.0
 PLINTH_D_BOTTOM = 200.0
 PLINTH_H = 52.0
 TOP_R = 4.0                      # rounded top edge
-GROOVE_IN = TUBE_OD / 2 - TUBE_WALL - FIT      # 71.8
-GROOVE_OUT = TUBE_OD / 2 + FIT                 # 75.2
+GROOVE_IN = TUBE_OD_RANGE[0] / 2 - TUBE_WALL_RANGE[1] - FIT   # 71.8, smallest tube inside
+GROOVE_OUT = TUBE_OD_RANGE[1] / 2 + FIT                         # 76.4, largest tube outside
+RIB_R = 75.4                     # inner face of the crush ribs: 0.4 mm play for a 150 mm tube,
+                                 # 0.8 mm to crush for a 152.4 mm tube
+RIB_W = 1.2                      # rib width (tangential)
+RIBS = (90.0, 210.0, 330.0)      # rib angles in degrees
 GROOVE_D = 5.0
 
 # Board bay (drawer). Board size is NOT published: estimate, measure later.
@@ -79,10 +88,13 @@ CUPS = {"cup-70": 70.0, "cup-85": 85.0, "cup-100": 100.0}
 # Lid.
 LID_D = 168.0
 LID_T = 10.0
-BUSH_D = 18.0
-BUSH_H = 16.0
 ROD_D = 4.0
-INSERT_D = 4.0                   # M3 heat-set insert, side of the bushing
+ROD_D_NOM = ROD_D
+THUMB_SCREW_L = 10.0             # MECCANIXITY M3 x 10 mm knurled thumb screw (owner pick 2026-12-02)
+CLAMP = 0.6                      # the screw touches the rod this much before its head seats
+BUSH_D = 2 * (THUMB_SCREW_L - CLAMP + ROD_D_NOM / 2)   # 22.8: face to rod 9.4 mm
+BUSH_H = 16.0
+INSERT_D = 4.0                   # M3 heat-set insert, 5 mm outside x 4 mm long, side of the bushing
 
 # Rod clip.
 CLIP_D = 12.0
@@ -103,6 +115,16 @@ def _box(x0, x1, y0, y1, z0, z1):
 
 def _ring(r_in, r_out, z0, z1):
     return _cyl(2 * r_out, z0, z1).cut(_cyl(2 * r_in, z0 - 1, z1 + 1))
+
+
+def _ribs(z0, z1):
+    """three crush ribs on the outer groove wall, from RIB_R out into the wall"""
+    out = None
+    for a in RIBS:
+        rib = (_box(RIB_R, GROOVE_OUT + 0.5, -RIB_W / 2, RIB_W / 2, z0, z1)
+               .rotate((0, 0, 0), (0, 0, 1), a))
+        out = rib if out is None else out.union(rib)
+    return out
 
 
 def _engrave(part, face, lines, size, dy=0.0):
@@ -132,6 +154,8 @@ def build_plinth(variant="store"):
     top = PLINTH_H
     # Tube groove, pot seat, cable channel.
     body = body.cut(_ring(GROOVE_IN, GROOVE_OUT, top - GROOVE_D, top + 1))
+    # crush ribs stop 1 mm under the top, a lead-in for the tube
+    body = body.union(_ribs(top - GROOVE_D, top - 1.0))
     body = body.cut(_cyl(SEAT_D, top - SEAT_DEPTH, top + 1))
     cx, cy = CHANNEL_XY
     body = body.cut(_cyl(CHANNEL_D, BAY_Z1 - 1, top + 1, cx, cy))
@@ -227,6 +251,7 @@ def build_lid(height, variant="store"):
     lid = lid.faces(">Z").edges().fillet(3.0)
     lid = lid.faces("<Z").edges().chamfer(style.EDGE_CHAMFER)
     lid = lid.cut(_ring(GROOVE_IN, GROOVE_OUT, z0 - 1, z0 + GROOVE_D))
+    lid = lid.union(_ribs(z0 + 1.0, z0 + GROOVE_D))
     # Ring grid of air holes (two rings).
     for radius, count in ((34.0, 18), (54.0, 28)):
         for i in range(count):
@@ -258,11 +283,24 @@ def clip_z(height):
     return PLINTH_H + CUP_H + 25.0 + (height - 200.0) * 0.6
 
 
-def build_rod(height):
-    zc = clip_z(height)
+# Etauwe 4 mm 304 stainless rod, 300 mm (owner pick 2026-12-02). The Mimosa version uses it as it
+# is; the flytrap version cuts it to 230 mm so less rod stands above the lid.
+ROD_LEN = {200.0: 230.0, 300.0: 300.0}
+GRIP = 5.0                       # rod kept above the bushing top at the lowest clip position
+
+
+def bushing_top(height):
     _, tz1 = tube_z(height)
-    top = tz1 - GROOVE_D + LID_T + BUSH_H + 25.0
-    return _cyl(ROD_D, zc + 2.0, top)
+    return tz1 - GROOVE_D + LID_T + BUSH_H
+
+
+def cup_rim():
+    return PLINTH_H - SEAT_DEPTH + CUP_FOOT_T + CUP_H
+
+
+def build_rod(height):
+    z0 = clip_z(height) + 2.0
+    return _cyl(ROD_D, z0, z0 + ROD_LEN[height])
 
 
 def build_rod_clip(z0=0.0):
@@ -325,9 +363,31 @@ def fit_checks(shapes, overlap, report):
             for b in names[i + 1:]:
                 v = overlap(parts[a], parts[b])
                 report(f"h{height:.0f} {a}/{b}", v <= limit, f"{v:.3f} mm3")
+    # tube range: every OD and wall must sit in the groove; ribs touch only the largest tube
+    plinth = shapes["plinth-store"]
+    for od in TUBE_OD_RANGE:
+        for wall in TUBE_WALL_RANGE:
+            z0, z1 = tube_z(200.0)
+            t = _ring(od / 2 - wall, od / 2, z0, z1).val()
+            v = overlap(plinth, t)
+            if od <= 2 * RIB_R:
+                report(f"tube {od} x {wall} in plinth groove", v <= limit, f"{v:.3f} mm3")
+            else:
+                crush = od / 2 - RIB_R
+                report(f"tube {od} x {wall}: rib crush", crush <= 1.0, f"{crush:.2f} mm per rib")
     for name in CUPS:
         v = overlap(shapes["plinth-store"], shapes[name])
         report(f"plinth/{name}", v <= limit, f"{v:.3f} mm3")
+    for height, length in ROD_LEN.items():
+        lowest = bushing_top(height) + GRIP - length - 2.0     # lowest clip bottom
+        report(f"rod {length:.0f} mm, clip reaches the cup rim (h{height:.0f})",
+               lowest <= cup_rim(), f"clip down to z {lowest:.0f}, rim z {cup_rim():.0f}")
+        top = clip_z(height) + 2.0 + length
+        report(f"rod {length:.0f} mm, out of the bushing in the view (h{height:.0f})",
+               top >= bushing_top(height) + GRIP, f"{top - bushing_top(height):.0f} mm above")
+    reach = THUMB_SCREW_L - (BUSH_D / 2 - ROD_D / 2)
+    report("M3 x 10 thumb screw reaches the rod", 0.2 <= reach <= 1.5,
+           f"{reach:.1f} mm past the rod surface")
     cx, cy = CHANNEL_XY
     inside = math.hypot(cx, cy) + CHANNEL_D / 2 < GROOVE_IN
     report("cable channel inside the tube", inside, "")
@@ -339,7 +399,7 @@ def fit_checks(shapes, overlap, report):
 
 # Render views (render.py). Last value: camera-side fill per view, set so the
 # device pink measures median value 0.80 (render median #cd3b4b).
-FILL = {"hero": 0.42, "tall": 0.37, "exploded": 0.49, "open": 0.07,
+FILL = {"hero": 0.42, "tall": 0.37, "exploded": 0.49, "open": 0.13,
         "store": 0.42, "drawer": 0.54}
 
 
