@@ -10,6 +10,12 @@ It is made for a plant recording board such as the Backyard Brains Plant SpikerB
 
 ![The stand with the 200 mm tube for a Venus flytrap](renders/stand-flytrap-branded.png)
 
+Build guide with the parts list: https://theconsciousness.ai/hardware/designs/plant-bioelectricity-stand/
+
+[![Can a Plant With No Brain Count to 2? Film on YouTube](https://img.youtube.com/vi/nJeuHSMGdzQ/mqdefault.jpg)](https://www.youtube.com/shorts/nJeuHSMGdzQ)
+
+[Watch Can a Plant With No Brain Count to 2? on YouTube](https://www.youtube.com/shorts/nJeuHSMGdzQ) (1:35)
+
 ## Why each part is there
 
 | Part | Job |
