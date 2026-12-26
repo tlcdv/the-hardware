@@ -12,7 +12,7 @@ It is made for a plant recording board such as the Backyard Brains Plant SpikerB
 
 Build guide with the parts list: https://theconsciousness.ai/hardware/designs/plant-bioelectricity-stand/
 
-[![Can a Plant With No Brain Count to 2? Film on YouTube](https://img.youtube.com/vi/nJeuHSMGdzQ/mqdefault.jpg)](https://www.youtube.com/shorts/nJeuHSMGdzQ)
+<a href="https://www.youtube.com/shorts/nJeuHSMGdzQ"><img src="../../assets/film-plant-short.jpg" alt="Can a Plant With No Brain Count to 2? Film on YouTube" width="240"></a>
 
 [Watch Can a Plant With No Brain Count to 2? on YouTube](https://www.youtube.com/shorts/nJeuHSMGdzQ) (1:35)
 

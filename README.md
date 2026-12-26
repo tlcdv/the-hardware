@@ -11,13 +11,21 @@ sell a product made from it, you must publish your changed source under the same
 |---|---|---|---|---|
 | ![EEG headset frame on a glass head model, render](designs/eeg-headset-frame/renders/hero-front.png) | ![EEG band on a glass head model, render](designs/eeg-band/renders/hero-side.png) | ![Tang Nano 9K case, exploded CAD render](designs/tang-nano-9k-case/renders/exploded-branded.png) | ![Optical Kuramoto bench, exploded CAD render](designs/optical-kuramoto-bench/renders/bench-exploded-branded.png) | ![Plant bioelectricity stand, flytrap render](designs/plant-bioelectricity-stand/renders/stand-flytrap-branded.png) |
 
+## Why hardware
+
+[The Consciousness Research](https://theconsciousness.ai/) works with a hypothesis. Consciousness may emerge in the coordinated electrical activity of a physical circuit, and a program that only calculates that activity is not enough. The software is the blueprint, and the long-term goal is to run that circuit in a physical material. No chip runs any part of it yet.
+
+<a href="https://www.youtube.com/shorts/Yn5lVB1qTrE"><img src="assets/film-brain-short.jpg" alt="Does a mind need a brain? Film on YouTube" width="240"></a>
+
+[Does a mind need a brain?](https://www.youtube.com/shorts/Yn5lVB1qTrE) (1:44) explains the idea with a score, a piano and the music. The plan is on [From software to a physical circuit](https://theconsciousness.ai/thermodynamic-computing/#from-software-to-a-physical-circuit).
+
 ## Films
 
 Every hardware film is linked here and in the README of its design.
 
 | Film | Design |
 |---|---|
-| [![Can a Plant With No Brain Count to 2? Film on YouTube](https://img.youtube.com/vi/nJeuHSMGdzQ/mqdefault.jpg)](https://www.youtube.com/shorts/nJeuHSMGdzQ)<br>[Can a Plant With No Brain Count to 2?](https://www.youtube.com/shorts/nJeuHSMGdzQ) (1:35) | [plant-bioelectricity-stand](designs/plant-bioelectricity-stand/) |
+| <a href="https://www.youtube.com/shorts/nJeuHSMGdzQ"><img src="assets/film-plant-short.jpg" alt="Can a Plant With No Brain Count to 2? Film on YouTube" width="240"></a><br>[Can a Plant With No Brain Count to 2?](https://www.youtube.com/shorts/nJeuHSMGdzQ) (1:35) | [plant-bioelectricity-stand](designs/plant-bioelectricity-stand/) |
 | [![Can a computer bind rhythms at the speed of light? Film on YouTube](https://img.youtube.com/vi/ESYS1505OEs/mqdefault.jpg)](https://youtu.be/ESYS1505OEs)<br>[Can a computer bind rhythms at the speed of light?](https://youtu.be/ESYS1505OEs) (1:54) | [optical-kuramoto-bench](designs/optical-kuramoto-bench/) |
 | [![Print an EEG headband and see your blinks and alpha waves, film on YouTube](https://img.youtube.com/vi/5YII1HK1nv0/mqdefault.jpg)](https://youtu.be/5YII1HK1nv0)<br>[Print an EEG headband and see your blinks and alpha waves](https://youtu.be/5YII1HK1nv0) (1:06) | [eeg-band](designs/eeg-band/), [eeg-viewer](software/eeg-viewer/) |
 | [![Print an EEG headset and watch your brain in the browser, film on YouTube](https://img.youtube.com/vi/r6wWGMYatmw/mqdefault.jpg)](https://youtu.be/r6wWGMYatmw)<br>[Print an EEG headset and watch your brain in the browser](https://youtu.be/r6wWGMYatmw) (1:06) | [eeg-headset-frame](designs/eeg-headset-frame/), [eeg-viewer](software/eeg-viewer/) |
