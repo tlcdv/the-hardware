@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from common import style  # noqa: E402
 
 DESIGN_ID = "PBS-STAND"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 SOURCE_URL = "github.com/tlcdv/the-hardware"
 
 FIT = 0.2

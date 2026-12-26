@@ -112,7 +112,9 @@ def compass_mark(diameter=13.0, depth=ENGRAVE_DEPTH):
         length = (r - 1.8) if i % 2 == 0 else (r - 3.2)
         half = 0.55 if i % 2 == 0 else 0.45
         tip = (length * math.cos(angle), length * math.sin(angle))
-        bx, by = 2.0 * math.cos(angle), 2.0 * math.sin(angle)
+        # The base sits inside the hub ring, not on its edge: parts that only
+        # touch give a mesh that is not closed.
+        bx, by = 1.7 * math.cos(angle), 1.7 * math.sin(angle)
         px, py = -math.sin(angle) * half, math.cos(angle) * half
         kite = (cq.Workplane("XY")
                 .polyline([(bx + px, by + py), tip, (bx - px, by - py)])
@@ -121,8 +123,8 @@ def compass_mark(diameter=13.0, depth=ENGRAVE_DEPTH):
     points = [(0, 0)]
     for k in range(13):
         angle = math.radians(90 - k * 5)
-        points.append(((r - 1.6) * math.cos(angle),
-                       (r - 1.6) * math.sin(angle)))
+        points.append(((r - 1.9) * math.cos(angle),
+                       (r - 1.9) * math.sin(angle)))
     sweep = (cq.Workplane("XY").polyline(points).close()
              .extrude(depth / 2).translate((0, 0, depth / 2)))
     return cut.union(sweep)

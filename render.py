@@ -1,8 +1,8 @@
 """Render PNG previews of a design with pyvista (VTK), off screen.
 
 House look, the same as the project's films and banners: near black
-background, parts in the brand orange and cream, thin near white edge lines,
-no text in the image, and the main logo at the bottom right. The page or
+background, printed parts in red-pink with light pink edge lines, clear glass
+parts, no text in the image, and the main logo at the bottom right. The page or
 README carries the caption.
 
 Each render is written twice:
@@ -110,11 +110,11 @@ def add_part(plotter, surface, colour, line_opacity=0.55):
     plotter.add_mesh(edges, color=LINE, line_width=1.6, opacity=line_opacity)
 
 
-def draw(items, path, position, zoom=1.35, fill=0.0):
+def draw(items, path, position, zoom=1.35, fill=0.0, key=1.0):
     plotter = pv.Plotter(off_screen=True, window_size=(1600, 1000),
                          lighting="none")
     plotter.set_background(BACKGROUND)
-    plotter.add_light(pv.Light(position=(-150, -200, 260), intensity=0.85,
+    plotter.add_light(pv.Light(position=(-150, -200, 260), intensity=0.85 * key,
                                light_type="scene light"))
     plotter.add_light(pv.Light(position=(220, 120, 120), intensity=0.35,
                                light_type="scene light"))
@@ -175,24 +175,27 @@ def main(name):
     above = [(-90, -120, 110), (0, 0, 2), (0, 0, 1)]
     below = [(-90, -120, -110), (0, 0, 0), (0, 0, 1)]
     exploded = [(-110, -140, 120), (0, 0, 8), (0, 0, 1)]
+    # Main light and camera-side light per view, set so the device pink measures median
+    # value 0.80, the same as the other designs.
+    light = getattr(module, "LIGHT", {})
     board = mesh(module.build_board_proxy())
     for variant in ("store", "branded"):
         lid, base = module.build_lid(variant), module.build_base(variant)
-        draw([(mesh(lid), CORAL)], os.path.join(out, f"lid-{variant}.png"),
-             above)
-        draw([(mesh(base), CREAM), (board, BOARD, 0.9),
-              (mesh(lid, (0, 0, 24)), CORAL)],
+        draw([(mesh(lid), DEVICE)], os.path.join(out, f"lid-{variant}.png"),
+             above, **light.get("lid", {}))
+        draw([(board, BOARD, 0.9), (mesh(base), GLASS),
+              (mesh(lid, (0, 0, 24)), DEVICE)],
              os.path.join(out, f"exploded-{variant}.png"), exploded,
-             zoom=1.25)
-        draw([(mesh(base), CREAM)],
+             zoom=1.25, **light.get("exploded", {}))
+        draw([(mesh(base), GLASS)],
              os.path.join(out, f"base-bottom-{variant}.png"), below)
-    draw([(mesh(module.build_base("store")), CREAM), (board, BOARD, 0.9)],
+    draw([(board, BOARD, 0.9), (mesh(module.build_base("store")), GLASS)],
          os.path.join(out, "base-with-board.png"), above)
     mark_view = getattr(module, "MARK_VIEW", None)
     if mark_view:
-        draw([(mesh(module.build_lid("branded")), CORAL)],
+        draw([(mesh(module.build_lid("branded")), DEVICE)],
              os.path.join(out, "mark-closeup-branded.png"), mark_view,
-             zoom=1.0)
+             zoom=1.0, **light.get("mark", {}))
 
 
 if __name__ == "__main__":

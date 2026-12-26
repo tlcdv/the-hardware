@@ -1,4 +1,4 @@
-# Optical Kuramoto bench (OKB-BENCH) v0.1.0
+# Optical Kuramoto bench (OKB-BENCH) v0.1.1
 
 A printed base for a small optical-electronic loop on a desk. A red laser goes into a 25.4 mm
 50:50 beamsplitter cube. Two mirrors send the two beams back, and the cube puts them together
@@ -51,7 +51,7 @@ Render colours follow the house look: red-coral printed parts, clear glass cover
 | DET10A2 BNC and battery cap position on top | **Estimate** from the drawing views, +-2 mm |
 | KM100 size and optic height (25.4 mm) | From the Thorlabs drawing 6628-E0W (rev C) |
 | KM100 M4 screw position under the mount | **Estimate.** The base has a 16 mm slot to allow for it |
-| Tang Nano 9K bay and lid | Same geometry as [tang-nano-9k-case](../tang-nano-9k-case/) v0.1.1 |
+| Tang Nano 9K bay and lid | Same geometry as [tang-nano-9k-case](../tang-nano-9k-case/) v0.1.2 |
 | Comparator module (TLV3501, SMA) | **No drawing found.** The tray is a grid of M3 holes and two cable-tie slots |
 | Fit in CAD | Passed: 0.000 mm3 overlap for base, shroud, lid, light path (3 mm wide), every bought part, both mirror mount options and the sleeves |
 | Printed | **No** |
@@ -129,4 +129,5 @@ then run `python build.py`. The fit checks run each time.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.1.1 | 2026-12-27 | The compass mark on the branded parts now gives a closed mesh. No change to the shape or the fit. |
 | v0.1.0 | 2026-11-24 | First release. Michelson layout, comparator tray, two mirror mount options. |

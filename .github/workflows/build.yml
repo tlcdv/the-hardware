@@ -25,7 +25,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install cadquery==2.8.0
       - name: Build and fit checks
-        run: python build.py
+        # A release tag <design>-v<version> builds that design only.
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            python build.py "${GITHUB_REF_NAME%-v*}"
+          else
+            python build.py
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: files

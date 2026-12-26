@@ -1,4 +1,4 @@
-# Open EEG headset frame (EEGF) v0.1.0
+# Open EEG headset frame (EEGF) v0.2.0
 
 A 3D-printable headset frame that holds 16 EEG electrodes at 10-20 positions, in three sizes.
 It is made for the 16 channels of an OpenBCI Cyton board with the Daisy module and for OpenBCI
@@ -13,6 +13,11 @@ no part for stimulation.
 Build guide with the parts list and prices: https://theconsciousness.ai/hardware/designs/eeg-headset-frame/
 See the signal live in the browser: [Open EEG Viewer](https://theconsciousness.ai/hardware/eeg-viewer/), source in [`software/eeg-viewer`](../../software/eeg-viewer/).
 
+## Get the print files
+
+Download the STL and STEP files from the [v0.2.0 release](https://github.com/tlcdv/the-hardware/releases/tag/eeg-headset-frame-v0.2.0). You do not
+need Python. Do not print v0.1.0, its parts cannot be assembled (see "Changes").
+
 ## Film
 
 [![Print an EEG headset and watch your brain in the browser, film on YouTube](https://img.youtube.com/vi/r6wWGMYatmw/maxresdefault.jpg)](https://youtu.be/r6wWGMYatmw)
@@ -21,7 +26,8 @@ See the signal live in the browser: [Open EEG Viewer](https://theconsciousness.a
 
 ## Images
 
-Renders, not photos. The glass shape is the ellipsoid head model used for the checks. The dark
+Renders of v0.1.0, not photos. v0.2.0 moves the lock screws and the midline joints, the rest looks
+the same. The glass shape is the ellipsoid head model used for the checks. The dark
 octagon is a simplified model of the Cyton board, and the dark block under it is the battery.
 The frame and the cover are red-pink (`#e64254`, the film key word colour). The pod and the 16 carriers are clear glass.
 
@@ -48,13 +54,16 @@ eeg-headset-frame`. Copies without the logo, for print service listings, are in
 | Check | State |
 |---|---|
 | Parts overlap in CAD (left/right, halves/spine, spine/board, cover/spine, cover/board, battery/spine, battery/board) | Passed, 0.000 mm3, sizes S, M, L |
-| Frame to scalp on the head model | Passed. Halves 7.0 mm, spine 3.8 mm or more (minimum 3 mm) |
+| Frame to scalp on the head model | Passed. Halves 5.1 mm, spine 3.8 mm or more (minimum 3 mm) |
 | Carriers in the hubs at the contact position | Passed, 0.000 mm3 overlap, 14 mm of the carrier in the hub |
-| Each part inside a 250 x 250 x 250 mm print volume | Passed. The L half is 248 mm long |
+| Lock screw of each carrier can be reached with a driver | Passed, 0.000 mm3, 8 hubs of one half, sizes S, M, L. The other half is its mirror |
+| Midline bolts can go into the joints with the nut on | Passed, 0.000 mm3, 5 joints, sizes S, M, L |
+| Each STL is one closed mesh | Passed |
+| Each part inside a 250 x 250 x 250 mm print volume | Passed. The L half is 246 mm long |
 | Board posts | From the Cyton docs: "Mount holes are 1/16 ID, 0.8 x 2.166 on center" |
 | Battery | The Cyton docs say "Power with 3-6V DC Battery ONLY". The bay takes a 1S LiPo pouch cell, 503035 type (5 x 30 x 35 mm, 3.7 V, about 500 mAh) with a protection circuit. An OpenBCI community post names "a recommended Lithium Polymer cell of about 500mAh" for the Ultracortex |
 | Electrode | OpenBCI 5 mm dry comb electrode: "Top diameter 1/4", bottom diameter 13/32"". The carrier cup is 10.7 mm |
-| Electrode screw | **Not verified.** OpenBCI does not publish the screw size. The Mark III docs list 2-56 screws. The carrier has a 2.3 mm hole that takes 2-56 or M2. Check with a real electrode |
+| Electrode screw | **Not verified.** OpenBCI does not publish the screw size. The Mark III docs list 2-56 screws. The carrier has a 2.3 mm hole that takes 2-56 or M2. The hole is 29 mm long, so the screw must be about 35 mm. Check with a real electrode |
 | Daisy module | **Not modelled.** It stacks on the Cyton headers. No published drawing found. The pod keeps 18 mm above the board for it. **Estimate** |
 | Head model | **An ellipsoid**, not a scan of a real head. Ears are not modelled. The strap tab and the lead hole sit above and behind the ear for this reason. The clearance of the T7 and T8 hubs to a real ear is **not checked** |
 | Printed | **No** |
@@ -85,9 +94,9 @@ rows say yes.
   the ring through Fp1, F7, T7, P7 and O1, the lines through F3, C3 and P3, and the line from Fp1
   to O1.
 - **Hubs.** One tapered hub per electrode, on the surface normal, centre 15 mm above the scalp.
-  A 23 mm flange on top carries the engraved 10-20 name of the position. A 12.5 mm bore takes
+  A 23 mm flange on top carries the engraved 10-20 name of the position. A 13.5 mm bore takes
   the carrier. A 2.6 mm pilot hole on the side takes an M3 self-tapping screw
-  that locks the carrier.
+  that locks the carrier. Each hole points away from the ribs.
 - **Cable clips.** An open clip on the outer side of each rib holds the electrode leads on their
   way to the pod.
 - **Strap tabs.** A tab below the ring on each side, behind the ear. A 22 x 4 mm slot takes a
@@ -96,15 +105,17 @@ rows say yes.
   electrode, the reference (SRB) on one side and the bias on the other, so the lead does not
   pull on the ear.
 - **Halves.** The two halves are mirror images, each with its own engraved names. They meet on
-  the midline at Fpz, Fz and Cz, with one M3 bolt through each joint. At Pz and Oz they bolt to
-  the spine. Each rib meets its joint boss at the top edge, so the bolt head and the nut sit on
-  a free face.
+  the midline at Fpz, Fz and Cz, with one M3 bolt through each joint. Each joint has a
+  slot that is open to the outside. You put the nut on the bolt, drop the bolt in from the outside
+  and tighten it with a flat 5.5 mm spanner. At Pz and Oz they bolt to
+  the spine. Each rib meets its joint boss on the head side, so the bolt head and the nut have
+  free space.
 - **Spine and pod.** The rear joint. It carries an octagon pod for the Cyton board, with four
   posts (1.3 mm pilot holes for M1.6 self-tapping screws), four corner ribs that hold the battery
   under the board, and a slot for the electrode leads at the neck end.
 - **Cover.** It closes the pod with a lip and two M2 screws. The vent slots follow a Boltzmann
   curve, the same signature as the other designs in this repository.
-- **Carrier.** A 12 mm tube with a 16 mm cap and 18 grip grooves around the cap. At the bottom, a
+- **Carrier.** A 13 mm tube with a 16 mm cap and 18 grip grooves around the cap. At the bottom, a
   10.7 mm cup takes an OpenBCI 5 mm dry comb electrode (13/32 inch at the bottom). A 2.3 mm hole
   runs through the centre for the electrode screw. The lead attaches under the screw head at
   the top of the carrier. The carrier slides in the hub. Push it down until the electrode
@@ -120,8 +131,8 @@ rows say yes.
 | Pod cover | 1 | `eeg-headset-frame-cover-store` | `eeg-headset-frame-cover-branded` |
 | Carrier | 16 | `eeg-headset-frame-carrier` | same |
 
-`<size>` is `S`, `M` or `L`. STL and STEP. Build them with `python build.py`. A release with the
-built files follows. The halves carry the 10-20 names only. The store spine carries the part number
+`<size>` is `S`, `M` or `L`. STL and STEP. Download them from the
+[v0.2.0 release](https://github.com/tlcdv/the-hardware/releases/tag/eeg-headset-frame-v0.2.0), or build them with `python build.py`. The halves carry the 10-20 names only. The store spine carries the part number
 and the license only. The branded spine adds the source address and the branded cover adds the
 compass mark, for personal prints only (see [NOTICE](../../NOTICE)).
 
@@ -144,8 +155,8 @@ compass mark, for personal prints only (see [NOTICE](../../NOTICE)).
 | Electrode screws, 2-56 or M2 (size **not verified**, see the test state) and leads | 16 |
 | Ear-clip electrodes (reference and bias) | 2 |
 | Elastic strap, 20 mm wide | 1 |
-| M3 bolt and nut, 12 mm, front joints | 3 |
-| M3 bolt and nut, 35 mm, rear joints through the spine | 2 |
+| M3 hex head bolt and nut, 12 mm, front joints | 3 |
+| M3 hex head bolt and nut, 25 mm, rear joints through the spine | 2 |
 | M3 self-tapping screw, 8 mm, carrier lock | 16 |
 | M1.6 self-tapping screw, 6 mm, board posts | 4 |
 | M2 self-tapping screw, 8 mm, pod cover | 2 |
@@ -176,4 +187,5 @@ each time. `python render.py eeg-headset-frame` makes the CAD renders.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.2.0 | 2026-12-27 | First version with print files. Two faults of v0.1.0 are corrected. Ribs closed the lock screw holes of 12 of the 16 hubs. Ribs also blocked the way of the bolts at the midline joints. The wall around the electrode cup is now 1.1 mm (it was 0.6 mm). The build now checks the screw access. |
 | v0.1.0 | 2026-11-19 | First version. Flat ribs on the 10-20 lines, flanged hubs with engraved names, cable clips, strap tabs with ear-clip lead holes, board pod with a battery bay and a vent cover, carriers for OpenBCI comb electrodes with grip grooves. CAD only. |

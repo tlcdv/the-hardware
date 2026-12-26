@@ -1,4 +1,4 @@
-# Tang Nano 9K case (TN9K-CASE) v0.1.1
+# Tang Nano 9K case (TN9K-CASE) v0.1.2
 
 A two-part case for the Sipeed Tang Nano 9K FPGA board. It is the housing for the
 [thermospike](https://github.com/tlcdv/thermospike) FPGA reference design (thermospike plan,
@@ -14,7 +14,8 @@ step 3). Any other Tang Nano 9K project can use it too.
 
 ## Images
 
-CAD renders, not photos. The dark block is a simplified board model used for the fit check.
+CAD renders, not photos. The dark block is a simplified board model used for the fit check. The
+lid is red-pink (`#e64254`) and the base is clear, the colours of every design in this repository.
 
 | | |
 |---|---|
@@ -60,7 +61,8 @@ say yes.
 | Base | `tang-nano-9k-case-base-store` | `tang-nano-9k-case-base-branded` |
 | Lid | `tang-nano-9k-case-lid-store` | `tang-nano-9k-case-lid-branded` |
 
-STL and STEP. Build them with `python build.py`, or download them from the release.
+STL and STEP. Build them with `python build.py`, or download them from the
+[v0.1.2 release](https://github.com/tlcdv/the-hardware/releases/tag/tang-nano-9k-case-v0.1.2).
 
 ## Printing
 
@@ -84,5 +86,6 @@ All sizes are at the top of `case.py` (case) and `board.py` (board). Change one,
 
 | Version | Date | Change |
 |---|---|---|
+| v0.1.2 | 2026-12-27 | The compass mark on the branded lid now gives a closed mesh. New render colours. No change to the shape or the fit. |
 | v0.1.1 | 2026-11-17 | The branded base carries the new source address github.com/tlcdv/the-hardware. The engraved lines under the base no longer overlap. In v0.1 the first two lines were cut on top of each other. No change to the shape or the fit. |
 | v0.1 | 2026-11-16 | First release. |

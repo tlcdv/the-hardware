@@ -1,4 +1,4 @@
-# Plant bioelectricity stand (PBS-STAND) v0.2.0
+# Plant bioelectricity stand (PBS-STAND) v0.2.1
 
 A 3D-printable glass case for recording the slow electrical signals of a living plant, for example
 the touch response of a Venus flytrap or a Mimosa. The plant stands under a clear tube on a round
@@ -54,11 +54,14 @@ Copies without the logo, for print service listings, are in [`renders/listing/`]
 
 | Part | Material | Print | File |
 |---|---|---|---|
-| Plinth, 212 mm wide, 52 mm high | PETG or PLA | 1 | `files/plant-bioelectricity-stand-plinth-store.stl` or `-branded` |
-| Drawer | PETG or PLA | 1 | `files/plant-bioelectricity-stand-drawer.stl` |
-| Pot cup for a pot base up to 70, 85 or 100 mm | PETG | 1 | `files/plant-bioelectricity-stand-cup-<70, 85 or 100>.stl` |
-| Lid for the 200 mm or 300 mm tube | PETG or PLA | 1 | `files/plant-bioelectricity-stand-lid-<flytrap or mimosa>-store.stl` or `-branded` |
-| Rod clip | PETG | 1 | `files/plant-bioelectricity-stand-rod-clip.stl` |
+| Plinth, 212 mm wide, 52 mm high | PETG or PLA | 1 | `plant-bioelectricity-stand-plinth-store.stl` or `-branded` |
+| Drawer | PETG or PLA | 1 | `plant-bioelectricity-stand-drawer.stl` |
+| Pot cup for a pot base up to 70, 85 or 100 mm | PETG | 1 | `plant-bioelectricity-stand-cup-<70, 85 or 100>.stl` |
+| Lid for the 200 mm or 300 mm tube | PETG or PLA | 1 | `plant-bioelectricity-stand-lid-<flytrap or mimosa>-store.stl` or `-branded` |
+| Rod clip | PETG | 1 | `plant-bioelectricity-stand-rod-clip.stl` |
+
+Download the files from the [v0.2.1 release](https://github.com/tlcdv/the-hardware/releases/tag/plant-bioelectricity-stand-v0.2.1). You do not need
+Python.
 
 The files are exported in the assembled position. Use "place on face" in your slicer. Print the
 plinth with about 15 % infill.
@@ -94,6 +97,13 @@ plinth with about 15 % infill.
 
 Recording only. The stand has no part that sends current into the plant. Do not rely on this design
 for a project until the "Printed" and "Tested" rows say yes.
+
+## Changes
+
+| Version | Date | Change |
+|---|---|---|
+| v0.2.1 | 2026-12-27 | First version with print files. The compass mark on the branded lids now gives a closed mesh. No change to the shape or the fit. |
+| v0.2.0 | 2026-12-02 | Glass case. CAD and renders only. |
 
 ## License
 
