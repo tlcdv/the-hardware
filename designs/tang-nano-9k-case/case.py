@@ -24,7 +24,7 @@ import board as b  # noqa: E402
 from common import style  # noqa: E402
 
 DESIGN_ID = "TN9K-CASE"
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 SOURCE_URL = "github.com/tlcdv/the-hardware"
 # Camera for the close-up render of the compass mark (render.py).
 MARK_VIEW = [(-45, -40, 70), (-25, 0, 11), (0, 0, 1)]
@@ -268,3 +268,10 @@ def build_all():
         parts[f"base-{variant}"] = build_base(variant)
         parts[f"lid-{variant}"] = build_lid(variant)
     return parts
+
+
+# Light for render.py per view, set so the device pink measures median value
+# 0.80 (render median #cd3b4b).
+LIGHT = {"lid": {"key": 0.86, "fill": 0.07},
+         "exploded": {"key": 0.86, "fill": 0.07},
+         "mark": {"key": 0.92}}

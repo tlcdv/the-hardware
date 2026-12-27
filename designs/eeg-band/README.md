@@ -1,4 +1,4 @@
-# Open EEG band (EEGB) v0.2.0
+# Open EEG band (EEGB) v0.3.0
 
 A 3D-printable band with 3 EEG channels and a small wireless board. It is one closed ring on the
 circumference line of the 10-20 map, 10 % above the nasion and the inion. One sensor sits on the
@@ -20,6 +20,13 @@ battery, never on the wall supply.
 
 Build guide with the parts list: https://theconsciousness.ai/hardware/designs/eeg-band/
 
+## Get the print files
+
+Download the STL and STEP files from the [v0.3.0 release](https://github.com/tlcdv/the-hardware/releases/tag/eeg-band-v0.3.0). You do not need
+Python. Open "Assets" on that page and take the files of one size plus the covers and the carrier.
+
+Do not print v0.2.0. Its parts cannot be assembled with the leads inside (see "Changes").
+
 ## The shape
 
 The whole ring is one smooth loft. Its cross-section is a superellipse (a rounded lens) whose
@@ -31,36 +38,57 @@ back. One script makes sizes S, M and L for 540, 570 and 600 mm head circumferen
 
 | Part | Material | Print | Files |
 |---|---|---|---|
-| Front band, S, M or L | TPU 95A | 1 | `files/eeg-band-<size>-front.stl` |
-| Board pod (left), S, M or L | PETG, clear | 1 | `files/eeg-band-<size>-pod-board.stl` |
-| Battery pod (right), S, M or L | PETG, clear | 1 | `files/eeg-band-<size>-pod-battery.stl` |
-| Rear arc with the O1 and O2 hubs, S, M or L | PETG | 1 | `files/eeg-band-<size>-rear.stl` |
-| Board cover | PETG | 1 | `files/eeg-band-cover-board-store.stl` or `-branded` |
-| Battery cover | PETG | 1 | `files/eeg-band-cover-battery.stl` |
-| Electrode carrier | PETG, clear | 2 | `files/eeg-band-carrier.stl` (same as the frame carrier) |
+| Front band, S, M or L | TPU 95A | 1 | `eeg-band-<size>-front.stl` |
+| Board pod (left), S, M or L | PETG, clear | 1 | `eeg-band-<size>-pod-board.stl` |
+| Battery pod (right), S, M or L | PETG, clear | 1 | `eeg-band-<size>-pod-battery.stl` |
+| Rear arc with the O1 and O2 hubs, S, M or L | PETG | 1 | `eeg-band-<size>-rear.stl` |
+| Board cover | PETG | 1 | `eeg-band-cover-board-store.stl` or `-branded` |
+| Battery cover | PETG | 1 | `eeg-band-cover-battery.stl` |
+| Electrode carrier | PETG, clear | 2 | `eeg-band-carrier.stl` (same as the frame carrier) |
 
 The front band has snap sockets at Fp1, Fpz and Fp2 (a 4 mm stud, a 12 mm counterbore for the
-lead connector and a 20 mm recess for the electrode disc inside). Fpz and Fp2 are spare sockets.
-A tongue at each end of the front band and the rear arc slides into a socket in the pod, and one
-M3 bolt across the band holds each joint. A 2.4 mm channel inside the band carries the leads. The
-battery lead runs from the right pod through the rear arc to the board in the left pod. The board
-pod has a hole for the earclip lead. The rear arc carries the names O1 and O2 engraved on the hubs,
+lead connector and a 20 mm recess for the electrode disc inside). Fpz and Fp2 are spare sockets. Their
+leads must pass the counterbore of the next socket, and that is not checked.
+A tongue at each end of the front band and the rear arc slides into a socket in the pod. Two short
+M3 self-tapping screws hold each joint, one from the top edge and one from the bottom edge. The
+leads lie in a channel with a narrow mouth on the head side, so you press them in from the inside
+of the band. In the rear arc the channel goes around the O1 and O2 hubs. The battery lead runs
+from the right pod through the rear arc to the board in the left pod. The board pod has a hole for
+the earclip lead. The rear arc carries the names O1 and O2 engraved on the hubs,
 so it has no store or branded variant. Only the board cover has a branded variant, with the compass
 mark beside the Boltzmann vents.
 
 Bought parts: NPG Lite board, 1S LiPo pouch cell with a PicoBlade plug and a protection circuit
 (503035 type, 5 x 30 x 35 mm; the pod takes up to 8 x 30 x 40 mm), a thin foam pad under the cell,
 2 OpenBCI 5 mm dry comb electrodes, 1 to 3 snap electrodes (gel or dry) for the forehead,
-1 earclip electrode for the reference, 4 M3 x 25 bolts with lock nuts (joints; the band is 21 to
-22 mm wide there), 4 M2.5 x 4 self-tapping screws (board), 4 M2 x 8 self-tapping screws (covers),
+1 earclip electrode for the reference, 8 M3 x 8 self-tapping screws (joints), 4 M2.5 x 4 self-tapping screws (board), 4 M2 x 8 self-tapping screws (covers),
 2 M3 x 6 set screws (carriers).
+
+The channel is 2.4 mm wide in the front band and 3.2 mm in the rear arc and the pods. The rear
+channel takes 4 leads up to 1.2 mm thick. A battery plug does not go through it. Run the wire
+first and fit the plug after, or solder an extension of about 35 cm and insulate both joints.
+
+## Printing
+
+- The files are in the position of the assembled band. Use "place on face" or turn each part in
+  your slicer.
+- Front band: TPU 95A, on its edge, with a brim. Rear arc and pods: PETG, with supports.
+- Covers: flat face on the bed. Carriers: standing on the cap.
+- Print the board pod and one end of the rear arc first and try the joint before you print the rest.
+- None of this is tried on a printer yet.
+
+## Head size
+
+S is for a head of about 54 cm, M 57 cm and L 60 cm. Many children have a smaller head than size S.
+There is no child size yet.
 
 Warning from the maker of the board: the battery input of the NPG Lite has no polarity
 protection. Check the plug polarity before you connect a battery.
 
 ## Images
 
-Renders in Blender from the exported meshes, not photos. The glass shape is the ellipsoid head
+Renders in Blender from the v0.2.0 meshes, not photos. In v0.3.0 the two rear hubs have a wider base
+and the joints have short screws. The rest looks the same. The glass shape is the ellipsoid head
 model. The dark blocks in the pods are simplified models of the board and the battery.
 
 | | |
@@ -77,6 +105,11 @@ Copies without the logo, for print service listings, are in [`renders/listing/`]
 | Check | State |
 |---|---|
 | Parts overlap in CAD (front/pods, rear/pods, covers/pods, board and battery with pods and covers) | Passed, 0.000 mm3, sizes S, M, L |
+| Leads from the front band and from the battery to the board, with every screw and carrier in place | Passed. At least 2.2 mm free in the 2.4 mm channel and 3.0 mm in the 3.2 mm channel, sizes S, M, L |
+| Lock screws of the carriers can be reached with a driver | Passed, 0.000 mm3, sizes S, M, L |
+| Cover screws beside the lead channel | Passed, 1.9 mm of wall or more, sizes S, M, L |
+| Pod floors | Passed, 1.2 mm or more, sizes S, M, L |
+| Each STL is one closed mesh | Passed |
 | Board and battery inside the closed pods | Passed, 0.000 mm3 outside, sizes S, M, L |
 | Variant B proxies (Nano ESP32, 3 EXG Pills) in the pods and covers | Passed, 0.000 mm3. Outline proxies only |
 | Front band to scalp on the head model | 0.5 mm (the band presses it on) |
@@ -111,6 +144,13 @@ signal (EOG), not a brain signal.
 python build.py          # exports files/ and runs the checks of every design
 python build.py --check  # checks only
 ```
+
+## Changes
+
+| Version | Date | Change |
+|---|---|---|
+| v0.3.0 | 2026-12-27 | First version with print files. Four faults of v0.2.0 are corrected. The M3 bolt of each joint went through the lead channel and closed it. The carriers at O1 and O2 closed the way of the battery lead. The floor of the battery pod was 0.2 mm at its thinnest point. The cover screws ended on top of the lead channel. They now sit 5 mm beside it. The build now checks all four. |
+| v0.2.0 | 2026-11-21 | CAD and renders only. Do not print. |
 
 ## License
 

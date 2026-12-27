@@ -3,6 +3,7 @@
 Usage:
     python build.py            build and check every design
     python build.py --check    check only, write no files
+    python build.py eeg-band   one design (or more names)
 
 A check fails when a part is not one valid solid, when two parts of a case
 overlap, or when a case overlaps the board proxy. A design that defines
@@ -106,9 +107,13 @@ def export(name, parts):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("designs", nargs="*", help="design names, default all")
     args = parser.parse_args()
     failures = []
-    for name in sorted(os.listdir(DESIGNS)):
+    for name in args.designs:
+        if design_file(name) is None:
+            parser.error(f"no design named {name}")
+    for name in args.designs or sorted(os.listdir(DESIGNS)):
         if design_file(name) is None:
             continue
         print(name)

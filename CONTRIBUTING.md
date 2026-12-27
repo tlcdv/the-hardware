@@ -12,7 +12,7 @@
    Mark every other measurement as an estimate.
 5. Run `python render.py <design>` and commit the renders. Every design README shows all renders
    in an "Images" table. Renders use the house look in `render.py` (near black background,
-   orange `#ff6f40`, cream, near white edge lines, main logo at the bottom right).
+   red-pink `#e64254` printed parts, clear glass parts, near white edge lines, main logo at the bottom right).
 6. `python build.py` must print "all checks passed" before a pull request.
 7. The test table says only what was really done. "Printed" and "Fit tested" need a photo in the
    pull request.

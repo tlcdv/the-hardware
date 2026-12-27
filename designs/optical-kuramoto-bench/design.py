@@ -56,7 +56,7 @@ case = _load_case()
 b = case.b                      # Tang Nano 9K board geometry
 
 DESIGN_ID = "OKB-BENCH"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 SOURCE_URL = "github.com/tlcdv/the-hardware"
 
 # Print fit. 0.2 mm per side suits PETG on FDM and nylon on MJF.

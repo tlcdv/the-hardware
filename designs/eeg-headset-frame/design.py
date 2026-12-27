@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from common import style  # noqa: E402
 
 DESIGN_ID = "EEGF"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 SOURCE_URL = "github.com/tlcdv/the-hardware"
 
 # Head circumference in mm for each size. Design values: measure the head
@@ -53,9 +53,16 @@ HEIGHT_RATIO = 1.33
 # Hubs.
 HUB_OFFSET = 15.0        # scalp to hub centre, along the surface normal
 HUB_LENGTH = 14.0
-HUB_D = 20.0
-BORE_D = 12.5
+HUB_D = 21.0
+BORE_D = 13.5
 SET_SCREW_PILOT_D = 2.6  # M3 self-tapping into plastic
+# Direction of the carrier lock screw around each hub, in degrees. 0 is
+# along the ring, 90 is down. Chosen so no rib is in front of the hole.
+LOCK_ANGLE = {"Fp1": 90.0, "F7": 90.0, "T7": 90.0, "P7": 105.0,
+              "O1": 90.0, "C3": 45.0, "F3": 0.0, "P3": 180.0}
+LOCK_OFFSET = 2.0         # screw axis below the hub centre
+SCREW_HEAD_D = 6.0        # M3 head, free path for the head and the driver
+DRIVER_LENGTH = 50.0
 STRUT_SAMPLES = 9         # points on each rib
 RIB_W = 9.0               # rib width along the head
 RIB_T = 5.0               # rib thickness across the head
@@ -78,11 +85,18 @@ CLIP_GAP = 3.0
 # Midline joints.
 BOSS_D = 16.0
 BOSS_LENGTH = 4.0        # each half, front joints
-SPINE_HALF_WIDTH = 10.0  # the spine fills y = -10 .. 10 at the rear joints
+SPINE_HALF_WIDTH = 7.0   # the spine fills y = -7 .. 7 at the rear joints
 BOLT_CLEAR_D = 3.4       # M3
+NUT_D = 6.4              # M3 nut across the corners
+# The bolt drops into its joint from the outside, with the nut already on:
+# each boss has a slot that is open away from the head. A shallow seat keeps
+# the head and the nut from sliding out after you tighten the bolt.
+SEAT_D = 7.0
+SEAT_DEPTH = 0.8
+HEAD_SPACE = 3.4         # bolt head or nut beside the boss, along the bolt
 
 # Electrode carrier.
-CARRIER_D = 12.0
+CARRIER_D = 13.0         # 1.1 mm wall around the electrode cup
 CARRIER_LENGTH = 30.0
 CAP_D = 16.0
 CAP_T = 2.0
@@ -264,6 +278,29 @@ def _perpendicular(n):
     return d.normalized()
 
 
+def lock_screw_axis(name, centre, n):
+    """Start point on the hub axis and direction of the lock screw."""
+    d = _perpendicular(n)
+    angle = math.radians(LOCK_ANGLE[name])
+    return (centre - n * LOCK_OFFSET,
+            d * math.cos(angle) + n.cross(d) * math.sin(angle))
+
+
+def joint_outward(size, joint):
+    """Direction away from the head in which a joint slot is open. The two
+    rear joints use the spine direction, so all their slots are parallel."""
+    if joint in REAR_JOINTS:
+        return _spine_axes(size)[3]
+    return hub_frame(size, *MIDLINE[joint])[1]
+
+
+def _slot_box(start, out, width, length, height):
+    """Box from `start` along y (length) and along `out` (height)."""
+    plane = cq.Plane(origin=start, xDir=out, normal=V(0, 1, 0))
+    return (cq.Workplane(plane).center(height / 2, 0).rect(height, width)
+            .extrude(length).val())
+
+
 def _joint_y(name):
     return SPINE_HALF_WIDTH if name in REAR_JOINTS else 0.0
 
@@ -297,7 +334,7 @@ def _rib(size, a, b, end=None, samples=STRUT_SAMPLES):
         # Move the rib to `end` smoothly over its length, not in one step.
         shift = end - pts[-1]
         for i in range(samples):
-            w = (i / (samples - 1)) ** 2
+            w = (i / (samples - 1)) ** 1.3
             pts[i] = pts[i] + shift * w
             aux[i] = aux[i] + shift * w
     edge = cq.Edge.makeSpline(pts)
@@ -410,9 +447,9 @@ def _body_left(size):
         y_mid = y0 + BOSS_LENGTH / 2
         solids.append(_cyl(BOSS_D, BOSS_LENGTH, V(j.x, y0, j.z), V(0, 1, 0)))
         target = _lateral(size, joint, y_mid)
-        # The rib meets the top edge of the boss. The centre of the boss
-        # face stays free for the bolt head or the nut.
-        up = V(nj.x, 0, nj.z).normalized() * (BOSS_D / 2 - 1.5)
+        # The rib meets the edge of the boss on the head side. The rest of
+        # the boss face stays free for the bolt head or the nut.
+        up = joint_outward(size, joint) * -(BOSS_D / 2 - 0.6)
         solids.append(_rib(size, pos[electrode], target,
                            end=V(j.x, y_mid, j.z) + up))
     tab, slot = _strap_tab(size)
@@ -422,13 +459,19 @@ def _body_left(size):
     for centre, n in hubs.values():
         cuts.append(_cyl(BORE_D, HUB_LENGTH + 20, centre - n * (
             HUB_LENGTH / 2 + 10), n))
-        side = _perpendicular(n)
-        cuts.append(_cyl(SET_SCREW_PILOT_D, HUB_D / 2 + 2,
-                         centre - n * 2.0, side))
+    for name, (centre, n) in hubs.items():
+        start, side = lock_screw_axis(name, centre, n)
+        cuts.append(_cyl(SET_SCREW_PILOT_D, HUB_D / 2 + 2, start, side))
     for joint in MIDLINE:
         j = joints[joint][0]
         y0 = _joint_y(joint)
         cuts.append(_cyl(BOLT_CLEAR_D, BOSS_LENGTH + 2, V(j.x, y0 - 1, j.z),
+                         V(0, 1, 0)))
+        out = joint_outward(size, joint)
+        cuts.append(_slot_box(V(j.x, y0 - 1, j.z), out, BOLT_CLEAR_D,
+                              BOSS_LENGTH + 2, BOSS_D))
+        cuts.append(_cyl(SEAT_D, 3.0,
+                         V(j.x, y0 + BOSS_LENGTH - SEAT_DEPTH, j.z),
                          V(0, 1, 0)))
         # Flat joint face: nothing of this half past the face at y0.
         cuts.append(cq.Solid.makeBox(30, 50 + y0, 30,
@@ -540,10 +583,10 @@ def _spine_local(size, variant):
     hx, hy = bx / 2 + BATTERY_CLEAR, by / 2 + BATTERY_CLEAR
     for sx in (-1, 1):
         for sy in (-1, 1):
-            for w, h, cx, cy in ((8.0, 1.5, sx * (hx - 3.0), sy * (hy + 0.75)),
+            for rw, h, cx, cy in ((8.0, 1.5, sx * (hx - 3.0), sy * (hy + 0.75)),
                                  (1.5, 8.0, sx * (hx + 0.75), sy * (hy - 3.0))):
                 rib = (cq.Workplane("XY").workplane(offset=floor_top)
-                       .center(cx, cy).rect(w, h).extrude(BATTERY_RIB_H))
+                       .center(cx, cy).rect(rw, h).extrude(BATTERY_RIB_H))
                 spine = spine.union(rib)
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -559,6 +602,9 @@ def _spine_local(size, variant):
         bolt = (cq.Workplane("XZ").workplane(offset=-w - 1).center(x, 0)
                 .circle(BOLT_CLEAR_D / 2).extrude(2 * w + 2))
         spine = spine.cut(bolt)
+        slot = (cq.Workplane("XY").box(BOLT_CLEAR_D, 2 * w + 2, BOSS_D)
+                .translate((x, 0, BOSS_D / 2)))
+        spine = spine.cut(slot)
     lines = [f"{DESIGN_ID}-{size} v{VERSION}", "CERN-OHL-S-2.0"]
     if variant == "branded":
         lines.append(SOURCE_URL)
@@ -731,6 +777,28 @@ def fit_checks(shapes, overlap, report):
             dims = sorted((bb.xlen, bb.ylen, bb.zlen))
             report(f"{key} in {BED:.0f} mm volume", dims[-1] <= BED,
                    " x ".join(f"{d:.0f}" for d in dims) + " mm")
+        for name, (theta, phi) in left_positions().items():
+            centre, n = hub_frame(size, theta, phi)
+            start, side = lock_screw_axis(name, centre, n)
+            tool = _cyl(SCREW_HEAD_D, DRIVER_LENGTH,
+                        start + side * (HUB_D / 2 + 1.0), side)
+            v = overlap(tool, left)
+            report(f"{size} lock screw {name} access", v <= 0.01,
+                   f"{v:.3f} mm3")
+        for joint in MIDLINE:
+            j, _ = hub_frame(size, *MIDLINE[joint])
+            face = _joint_y(joint) + BOSS_LENGTH
+            start = V(j.x, face + 0.05, j.z)
+            out = joint_outward(size, joint)
+            tool = _cyl(NUT_D, HEAD_SPACE, start, V(0, 1, 0)).fuse(
+                _slot_box(start, out, NUT_D, HEAD_SPACE, 40.0))
+            shank = _cyl(3.0, face, V(j.x, 0, j.z), V(0, 1, 0)).fuse(
+                _slot_box(V(j.x, 0, j.z), out, 3.0, face, 40.0))
+            tool = tool.fuse(shank)
+            v = overlap(tool, left)
+            if joint in REAR_JOINTS:
+                v += overlap(tool, spine)
+            report(f"{size} bolt {joint} access", v <= 0.01, f"{v:.3f} mm3")
         worst_engage = 1e9
         for name, (theta, phi) in left_positions().items():
             carrier = place_carrier(size, theta, phi).val()
