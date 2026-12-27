@@ -1,4 +1,4 @@
-# Open EEG headset frame (EEGF) v0.2.0
+# Open EEG headset frame (EEGF) v0.3.0
 
 A 3D-printable headset frame that holds 16 EEG electrodes at 10-20 positions, in three sizes.
 It is made for the 16 channels of an OpenBCI Cyton board with the Daisy module and for OpenBCI
@@ -15,19 +15,19 @@ See the signal live in the browser: [Open EEG Viewer](https://theconsciousness.a
 
 ## Get the print files
 
-Download the STL and STEP files from the [v0.2.0 release](https://github.com/tlcdv/the-hardware/releases/tag/eeg-headset-frame-v0.2.0). You do not
-need Python. Do not print v0.1.0, its parts cannot be assembled (see "Changes").
+Download the STL and STEP files from the [v0.3.0 release](https://github.com/tlcdv/the-hardware/releases/tag/eeg-headset-frame-v0.3.0). You do not
+need Python. Do not print v0.1.0, its parts cannot be assembled. In v0.2.0 the joints and the
+spine sit too near the head (see "Changes"). Do not mix parts of two versions.
 
 ## Film
 
 [![Print an EEG headset and watch your brain in the browser, film on YouTube](https://img.youtube.com/vi/r6wWGMYatmw/maxresdefault.jpg)](https://youtu.be/r6wWGMYatmw)
 
-[Print an EEG headset and watch your brain in the browser](https://youtu.be/r6wWGMYatmw) (1:06, YouTube) shows the whole open EEG stack. The frame on the 10-20 map, the three sizes from one script, the board in its clear pod and the [Open EEG Viewer](../../software/eeg-viewer/) in the browser. The headset shots are renders of this CAD. The frame is not printed yet. The brain waves in the film are open PhysioNet data, not recorded with this frame.
+[Print an EEG headset and watch your brain in the browser](https://youtu.be/r6wWGMYatmw) (1:06, YouTube) shows the whole open EEG stack. The frame on the 10-20 map, the three sizes from one script, the board in its clear pod and the [Open EEG Viewer](../../software/eeg-viewer/) in the browser. The headset shots are renders of v0.1.0. The frame is not printed yet. The brain waves in the film are open PhysioNet data, not recorded with this frame.
 
 ## Images
 
-Renders of v0.1.0, not photos. v0.2.0 moves the lock screws and the midline joints, the rest looks
-the same. The glass shape is the ellipsoid head model used for the checks. The dark
+Renders of v0.3.0, not photos. The glass shape is the ellipsoid head model used for the checks. The dark
 octagon is a simplified model of the Cyton board, and the dark block under it is the battery.
 The frame and the cover are red-pink (`#e64254`, the film key word colour). The pod and the 16 carriers are clear glass.
 
@@ -54,12 +54,12 @@ eeg-headset-frame`. Copies without the logo, for print service listings, are in
 | Check | State |
 |---|---|
 | Parts overlap in CAD (left/right, halves/spine, spine/board, cover/spine, cover/board, battery/spine, battery/board) | Passed, 0.000 mm3, sizes S, M, L |
-| Frame to scalp on the head model | Passed. Halves 5.1 mm, spine 3.8 mm or more (minimum 3 mm) |
+| Frame to scalp on the head model | Passed. Halves 8.1 mm at the hubs, midline joints 12.5 mm, spine 10.9 mm or more (minimum 8 mm) |
 | Carriers in the hubs at the contact position | Passed, 0.000 mm3 overlap, 14 mm of the carrier in the hub |
 | Lock screw of each carrier can be reached with a driver | Passed, 0.000 mm3, 8 hubs of one half, sizes S, M, L. The other half is its mirror |
 | Midline bolts can go into the joints with the nut on | Passed, 0.000 mm3, 5 joints, sizes S, M, L |
 | Each STL is one closed mesh | Passed |
-| Each part inside a 250 x 250 x 250 mm print volume | Passed. The L half is 246 mm long |
+| Each part on a 220 x 220 mm print bed | Passed. The L half is 261 mm long and takes 215 x 215 mm when you turn it 45 degrees on the bed |
 | Board posts | From the Cyton docs: "Mount holes are 1/16 ID, 0.8 x 2.166 on center" |
 | Battery | The Cyton docs say "Power with 3-6V DC Battery ONLY". The bay takes a 1S LiPo pouch cell, 503035 type (5 x 30 x 35 mm, 3.7 V, about 500 mAh) with a protection circuit. An OpenBCI community post names "a recommended Lithium Polymer cell of about 500mAh" for the Ultracortex |
 | Electrode | OpenBCI 5 mm dry comb electrode: "Top diameter 1/4", bottom diameter 13/32"". The carrier cup is 10.7 mm |
@@ -108,8 +108,8 @@ rows say yes.
   the midline at Fpz, Fz and Cz, with one M3 bolt through each joint. Each joint has a
   slot that is open to the outside. You put the nut on the bolt, drop the bolt in from the outside
   and tighten it with a flat 5.5 mm spanner. At Pz and Oz they bolt to
-  the spine. Each rib meets its joint boss on the head side, so the bolt head and the nut have
-  free space.
+  the spine. The joints sit above the ribs, away from the head. Each rib meets its joint boss on
+  the head side, so the bolt head and the nut have free space.
 - **Spine and pod.** The rear joint. It carries an octagon pod for the Cyton board, with four
   posts (1.3 mm pilot holes for M1.6 self-tapping screws), four corner ribs that hold the battery
   under the board, and a slot for the electrode leads at the neck end.
@@ -132,7 +132,7 @@ rows say yes.
 | Carrier | 16 | `eeg-headset-frame-carrier` | same |
 
 `<size>` is `S`, `M` or `L`. STL and STEP. Download them from the
-[v0.2.0 release](https://github.com/tlcdv/the-hardware/releases/tag/eeg-headset-frame-v0.2.0), or build them with `python build.py`. The halves carry the 10-20 names only. The store spine carries the part number
+[v0.3.0 release](https://github.com/tlcdv/the-hardware/releases/tag/eeg-headset-frame-v0.3.0), or build them with `python build.py`. The halves carry the 10-20 names only. The store spine carries the part number
 and the license only. The branded spine adds the source address and the branded cover adds the
 compass mark, for personal prints only (see [NOTICE](../../NOTICE)).
 
@@ -140,7 +140,8 @@ compass mark, for personal prints only (see [NOTICE](../../NOTICE)).
 
 - Materials: PETG on an FDM printer, or nylon PA12 (MJF or SLS). For the clear pod and carriers,
   use clear PETG or clear resin. Nylon prints are not clear.
-- Print volume: at least 250 x 250 mm for size L (for example a 256 mm bed).
+- Print bed: 220 x 220 mm or larger. Put the halves with the joint faces down and turn them 45
+  degrees on the bed. Size M is 251 mm long and size L is 261 mm long.
 - The halves are curved. On an FDM printer they need supports. Not tried.
 - Carriers: print standing on the cap, no supports.
 - Cover: print with the top face on the bed.
@@ -187,5 +188,6 @@ each time. `python render.py eeg-headset-frame` makes the CAD renders.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.3.0 | 2026-12-27 | The midline joints and the spine sit 7.4 mm further from the head. In v0.2.0 the joints were 5.1 mm and the spine 3.8 mm from the head model, so a real head could touch them. Now the electrode hubs are the nearest part, at 8.1 mm. The build now asks for 8 mm (it was 3 mm). The halves fit a 220 mm bed when turned 45 degrees. |
 | v0.2.0 | 2026-12-27 | First version with print files. Two faults of v0.1.0 are corrected. Ribs closed the lock screw holes of 12 of the 16 hubs. Ribs also blocked the way of the bolts at the midline joints. The wall around the electrode cup is now 1.1 mm (it was 0.6 mm). The build now checks the screw access. |
 | v0.1.0 | 2026-11-19 | First version. Flat ribs on the 10-20 lines, flanged hubs with engraved names, cable clips, strap tabs with ear-clip lead holes, board pod with a battery bay and a vent cover, carriers for OpenBCI comb electrodes with grip grooves. CAD only. |
