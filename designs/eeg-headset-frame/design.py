@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from common import style  # noqa: E402
 
 DESIGN_ID = "EEGF"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SOURCE_URL = "github.com/tlcdv/the-hardware"
 
 # Head circumference in mm for each size. Design values: measure the head
@@ -85,6 +85,11 @@ CLIP_GAP = 3.0
 # Midline joints.
 BOSS_D = 16.0
 BOSS_LENGTH = 4.0        # each half, front joints
+# The joints sit above the ribs, away from the head. A rib meets its boss
+# on the head side and stays at hub height, so no joint is nearer to the
+# head than the hubs.
+JOINT_RIB = BOSS_D / 2 - 0.6   # boss centre to rib centre
+JOINT_OFFSET = HUB_OFFSET + JOINT_RIB   # scalp to boss centre
 SPINE_HALF_WIDTH = 7.0   # the spine fills y = -7 .. 7 at the rear joints
 BOLT_CLEAR_D = 3.4       # M3
 NUT_D = 6.4              # M3 nut across the corners
@@ -237,6 +242,12 @@ def hub_frame(size, theta, phi):
     return p + n * HUB_OFFSET, n
 
 
+def joint_frame(size, joint):
+    """Centre of a midline joint and the outward unit normal there."""
+    p, n = surface(size, *MIDLINE[joint])
+    return p + n * JOINT_OFFSET, n
+
+
 def arcs(size):
     """Nasion-inion and preauricular arcs over the vertex, mm."""
     a, b, c = head_axes(size)
@@ -291,7 +302,7 @@ def joint_outward(size, joint):
     rear joints use the spine direction, so all their slots are parallel."""
     if joint in REAR_JOINTS:
         return _spine_axes(size)[3]
-    return hub_frame(size, *MIDLINE[joint])[1]
+    return joint_frame(size, joint)[1]
 
 
 def _slot_box(start, out, width, length, height):
@@ -436,7 +447,7 @@ def _body_left(size):
     """The left half without the position names."""
     pos = left_positions()
     hubs = {k: hub_frame(size, *v) for k, v in pos.items()}
-    joints = {k: hub_frame(size, *v) for k, v in MIDLINE.items()}
+    joints = {k: joint_frame(size, k) for k in MIDLINE}
     solids = [_hub(c, n) for c, n in hubs.values()]
     for a, b in LEFT_STRUTS:
         solids.append(_rib(size, pos[a], pos[b]))
@@ -449,7 +460,7 @@ def _body_left(size):
         target = _lateral(size, joint, y_mid)
         # The rib meets the edge of the boss on the head side. The rest of
         # the boss face stays free for the bolt head or the nut.
-        up = joint_outward(size, joint) * -(BOSS_D / 2 - 0.6)
+        up = joint_outward(size, joint) * -JOINT_RIB
         solids.append(_rib(size, pos[electrode], target,
                            end=V(j.x, y_mid, j.z) + up))
     tab, slot = _strap_tab(size)
@@ -514,8 +525,8 @@ def build_right(size):
 
 
 def _spine_axes(size):
-    jp, _ = hub_frame(size, *MIDLINE["Pz"])
-    jo, _ = hub_frame(size, *MIDLINE["Oz"])
+    jp, _ = joint_frame(size, "Pz")
+    jo, _ = joint_frame(size, "Oz")
     ex = (jp - jo).normalized()
     ey = V(0, 1, 0)
     ez = ex.cross(ey)
@@ -740,8 +751,8 @@ def build_all():
 
 # -------------------------------------------------------------- fit checks
 
-BED = 250.0              # print bed, mm (cube)
-MIN_CLEARANCE = 3.0      # frame to scalp, mm
+BED = 220.0              # print bed, mm (square)
+MIN_CLEARANCE = 8.0      # frame to scalp, mm. The hubs are the nearest part
 MIN_ENGAGEMENT = 8.0     # carrier length inside the hub at contact, mm
 
 
@@ -773,9 +784,12 @@ def fit_checks(shapes, overlap, report):
             report(f"{size} {label} to scalp", gap >= MIN_CLEARANCE,
                    f"{gap:.1f} mm (min {MIN_CLEARANCE:.0f})")
         for key in (f"{size}-left", f"{size}-spine-store"):
-            bb = shapes[key].BoundingBox()
+            # Joint faces down, turned 45 degrees on the bed.
+            bb = shapes[key].rotate(V(0, 0, 0), V(0, 1, 0),
+                                    45).BoundingBox(0.1)
             dims = sorted((bb.xlen, bb.ylen, bb.zlen))
-            report(f"{key} in {BED:.0f} mm volume", dims[-1] <= BED,
+            report(f"{key} on {BED:.0f} mm bed, turned 45 deg",
+                   dims[-1] <= BED,
                    " x ".join(f"{d:.0f}" for d in dims) + " mm")
         for name, (theta, phi) in left_positions().items():
             centre, n = hub_frame(size, theta, phi)
@@ -786,7 +800,7 @@ def fit_checks(shapes, overlap, report):
             report(f"{size} lock screw {name} access", v <= 0.01,
                    f"{v:.3f} mm3")
         for joint in MIDLINE:
-            j, _ = hub_frame(size, *MIDLINE[joint])
+            j, _ = joint_frame(size, joint)
             face = _joint_y(joint) + BOSS_LENGTH
             start = V(j.x, face + 0.05, j.z)
             out = joint_outward(size, joint)
@@ -830,7 +844,7 @@ def render_views():
     carriers += [c.mirror("XZ") for c in carriers]
     hero = [(430, 330, 240), (0, 0, 55), (0, 0, 1)]
     back = [(-470, 300, 260), (-20, 0, 50), (0, 0, 1)]
-    side = [(30, 520, 120), (0, 0, 40), (0, 0, 1)]
+    side = [(30, 560, 130), (0, 0, 55), (0, 0, 1)]
     inside = [(board, "board"), (battery, "board")]
     views = []
     for variant in ("store", "branded"):
@@ -847,7 +861,7 @@ def render_views():
     views.append(("on-head-front.png", [(head, "head")] + branded +
                   [(c, "glass") for c in carriers], hero, 1.15))
     views.append(("on-head-side.png", [(head, "head")] + branded +
-                  [(c, "glass") for c in carriers], side, 1.2))
+                  [(c, "glass") for c in carriers], side, 1.05))
     mid, ex, ey, ez, _ = _spine_axes(m)
     exploded = [(left.translate((0, 70, 0)), "pink"),
                 (right.translate((0, -70, 0)), "pink"),
